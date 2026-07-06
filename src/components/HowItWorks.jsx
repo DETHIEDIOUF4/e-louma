@@ -1,4 +1,5 @@
 import { howSteps } from '../data/content';
+import FaIcon from './FaIcon';
 
 export default function HowItWorks() {
   return (
@@ -12,7 +13,9 @@ export default function HowItWorks() {
           {howSteps.map((step) => (
             <div key={step.num} className="how-card">
               <div className="how-card__num">{step.num}</div>
-              <div className="how-card__icon">{step.icon}</div>
+              <div className="how-card__icon">
+                <FaIcon name={step.icon} />
+              </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </div>

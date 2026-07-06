@@ -155,19 +155,19 @@ export const products = [
 export const howSteps = [
   {
     num: '1',
-    icon: '🔍',
+    icon: 'search',
     title: 'Parcourez & trouvez',
     text: 'Recherchez par catégorie ou mot-clé. Filtrez les articles qui vous plaisent.',
   },
   {
     num: '2',
-    icon: '📋',
+    icon: 'clipboard',
     title: 'Réservez en un clic',
     text: "Indiquez vos coordonnées — pas besoin de compte. Votre réservation est enregistrée sur l'app.",
   },
   {
     num: '3',
-    icon: '🤝',
+    icon: 'handshake',
     title: 'Rencontrez le vendeur',
     text: 'Échangez directement et finalisez la transaction en toute simplicité.',
   },

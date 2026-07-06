@@ -723,8 +723,16 @@ ul {
 }
 
 .how-card__icon {
-  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
   margin-bottom: 1rem;
+  border-radius: 14px;
+  background: rgba(238, 181, 89, 0.2);
+  color: var(--primary-dark);
+  font-size: 1.35rem;
 }
 
 .how-card h3 {
@@ -840,8 +848,16 @@ ul {
 }
 
 .trust-feature__icon {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(238, 181, 89, 0.2);
+  color: var(--primary-dark);
+  font-size: 1.15rem;
 }
 
 .trust-feature strong {

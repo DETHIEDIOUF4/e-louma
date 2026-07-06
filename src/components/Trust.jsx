@@ -1,18 +1,19 @@
 import { testimonials } from '../data/content';
+import FaIcon from './FaIcon';
 
 const features = [
   {
-    icon: '♻️',
+    icon: 'recycle',
     title: 'Seconde main responsable',
     text: 'Moins de gaspillage, plus de bonnes affaires.',
   },
   {
-    icon: '📱',
+    icon: 'mobile',
     title: 'Application mobile',
     text: 'iOS & Android — achetez et vendez partout.',
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Données en local',
     text: 'Vos réservations restent sur votre appareil.',
   },
@@ -31,7 +32,9 @@ export default function Trust() {
           <div className="trust__features">
             {features.map((f) => (
               <div key={f.title} className="trust-feature">
-                <div className="trust-feature__icon">{f.icon}</div>
+                <div className="trust-feature__icon">
+                  <FaIcon name={f.icon} />
+                </div>
                 <div>
                   <strong>{f.title}</strong>
                   <p>{f.text}</p>
