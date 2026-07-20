@@ -7,7 +7,7 @@ export default function HowItWorks() {
       <div className="container">
         <div className="section-head section-head--center">
           <h2>Comment ça marche ?</h2>
-          <p>Simple comme Vinted : trois étapes pour acheter ou vendre.</p>
+          <p> trois étapes pour acheter ou vendre.</p>
         </div>
         <div className="how__grid">
           {howSteps.map((step) => (
