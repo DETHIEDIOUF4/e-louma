@@ -91,7 +91,7 @@ export default function Catalog() {
             <div className="section-head section-head--row catalog__products-head">
               <div>
                 <h2>
-                  {selectedCategory === 'all' ? 'Catalogue' : activeLabel}
+                  {selectedCategory === 'all' ? 'Nos produits' : activeLabel}
                   {filtered.length > 0 && (
                     <span className="catalog__count">
                       {' '}
