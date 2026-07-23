@@ -26,8 +26,9 @@ export default function Trust() {
         <div className="trust__content">
           <h2>Une marketplace locale, pensée pour vous</h2>
           <p>
-            E-louma s&apos;inspire des meilleures plateformes de seconde main —
-            simplicité, confiance et proximité — adaptée au marché sénégalais.
+            E-louma réinvente le Louma, le marché traditionnel sénégalais, en
+            marketplace seconde main — achetez et vendez d&apos;occasion avec
+            simplicité, confiance et proximité.
           </p>
           <div className="trust__features">
             {features.map((f) => (
