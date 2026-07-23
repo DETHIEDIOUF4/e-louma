@@ -19,7 +19,7 @@ export default function Audience() {
           <h2>Vendez ce que vous n&apos;utilisez plus</h2>
           <ul>
             <li>Publiez vos articles en quelques minutes</li>
-            <li>Gérez votre boutique depuis l&apos;app</li>
+            <li>Vendez vos articles inutilisés depuis l&apos;app</li>
             <li>Donnez une seconde vie à vos objets</li>
           </ul>
           <a href="#app" className="btn btn--primary">
