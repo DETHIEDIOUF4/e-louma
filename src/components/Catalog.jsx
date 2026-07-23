@@ -1,4 +1,6 @@
 import { useCatalog } from '../context/CatalogContext';
+import { SITE_PRODUCTS_DISPLAY_LIMIT } from '../config/api';
+import { APP_STORE_URL, PLAY_STORE_URL } from '../constants/stores';
 import { filterProducts } from '../services/catalogApi';
 import ProductImage from './ProductImage';
 
@@ -15,6 +17,8 @@ export default function Catalog() {
   } = useCatalog();
 
   const filtered = filterProducts(products, selectedCategory, searchQuery);
+  const displayed = filtered.slice(0, SITE_PRODUCTS_DISPLAY_LIMIT);
+  const hasMore = filtered.length > SITE_PRODUCTS_DISPLAY_LIMIT;
   const activeLabel =
     categories.find((c) => c.id === selectedCategory)?.name ?? 'Catalogue';
 
@@ -24,8 +28,8 @@ export default function Catalog() {
         <div className="section-head">
           <h2>Parcourez par catégorie</h2>
           <p>
-            Catalogue en direct depuis l&apos;application E-louma — mêmes
-            articles que sur mobile.
+            Aperçu du catalogue E-louma — téléchargez l&apos;application pour
+            découvrir tous les articles.
           </p>
         </div>
 
@@ -88,11 +92,19 @@ export default function Catalog() {
               <div>
                 <h2>
                   {selectedCategory === 'all' ? 'Catalogue' : activeLabel}
-                  <span className="catalog__count"> ({filtered.length})</span>
+                  {filtered.length > 0 && (
+                    <span className="catalog__count">
+                      {' '}
+                      ({displayed.length}
+                      {hasMore ? ` sur ${filtered.length}` : ''})
+                    </span>
+                  )}
                 </h2>
                 <p>
                   {filtered.length > 0
-                    ? 'Des articles publiés par les vendeurs E-louma.'
+                    ? hasMore
+                      ? `Aperçu de ${SITE_PRODUCTS_DISPLAY_LIMIT} articles — plus encore dans l'application.`
+                      : 'Des articles publiés par les vendeurs E-louma.'
                     : 'Aucun article dans cette catégorie pour le moment.'}
                 </p>
               </div>
@@ -122,24 +134,58 @@ export default function Catalog() {
                 </button>
               </div>
             ) : (
-              <div className="products__grid">
-                {filtered.map((p) => (
-                  <article
-                    key={p.id}
-                    className={`product-card${p.status === 'vendu' ? ' product-card--sold' : ''}`}
-                  >
-                    <div className="product-card__badge">{p.badge}</div>
-                    <div className="product-card__img-wrap">
-                      <ProductImage src={p.image} alt={p.name} variant="card" />
+              <>
+                <div className="products__grid">
+                  {displayed.map((p) => (
+                    <article
+                      key={p.id}
+                      className={`product-card${p.status === 'vendu' ? ' product-card--sold' : ''}`}
+                    >
+                      <div className="product-card__badge">{p.badge}</div>
+                      <div className="product-card__img-wrap">
+                        <ProductImage src={p.image} alt={p.name} variant="card" />
+                      </div>
+                      <div className="product-card__body">
+                        <h3>{p.name}</h3>
+                        <p className="product-card__price">{p.price}</p>
+                        <span className="product-card__tag">{p.tag}</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="catalog__more">
+                    <h3>Encore plus d&apos;articles dans l&apos;app</h3>
+                    <p>
+                      Découvrez des milliers de produits supplémentaires sur
+                      E-louma. Téléchargez l&apos;application pour parcourir
+                      tout le catalogue, réserver et vendre.
+                    </p>
+                    <div className="catalog__more-actions">
+                      <a href="#app" className="btn btn--primary">
+                        Télécharger l&apos;application
+                      </a>
+                      <a
+                        href={APP_STORE_URL}
+                        className="btn btn--dark"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        App Store
+                      </a>
+                      <a
+                        href={PLAY_STORE_URL}
+                        className="btn btn--ghost"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Google Play
+                      </a>
                     </div>
-                    <div className="product-card__body">
-                      <h3>{p.name}</h3>
-                      <p className="product-card__price">{p.price}</p>
-                      <span className="product-card__tag">{p.tag}</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                )}
+              </>
             )}
           </>
         )}

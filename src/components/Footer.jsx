@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CONTACT_PHONES } from '../constants/contacts';
 import { LEGAL_PATH } from '../constants/routes';
 
 function Logo({ footer = false }) {
@@ -14,17 +15,16 @@ const footerLinks = [
   {
     title: 'Plateforme',
     links: [
-      { href: '/#decouvrir', label: 'Découvrir', external: false },
-      { href: '/#vendeurs', label: 'Vendre', external: false },
-      { href: '/#app', label: 'Application', external: false },
+      { href: '/#decouvrir', label: 'Découvrir', router: false },
+      { href: '/#vendeurs', label: 'Vendre', router: false },
+      { href: '/#app', label: 'Application', router: false },
     ],
   },
   {
     title: 'Support',
     links: [
-      { href: '#', label: "Centre d'aide", external: true },
-      { href: '#', label: 'Contact', external: true },
-      { href: '#', label: 'FAQ', external: true },
+      { href: '/#app', label: "Centre d'aide", router: false },
+      { href: '/#app', label: 'FAQ', router: false },
     ],
   },
   {
@@ -33,7 +33,6 @@ const footerLinks = [
       {
         href: LEGAL_PATH,
         label: 'CGU & Confidentialité',
-        external: false,
         router: true,
       },
     ],
@@ -42,9 +41,7 @@ const footerLinks = [
 
 function FooterLink({ link }) {
   if (link.router) {
-    return (
-      <Link to={link.href}>{link.label}</Link>
-    );
+    return <Link to={link.href}>{link.label}</Link>;
   }
   return <a href={link.href}>{link.label}</a>;
 }
@@ -56,6 +53,14 @@ export default function Footer() {
         <div className="footer__brand">
           <Logo footer />
           <p>La marketplace seconde main au Sénégal.</p>
+          <div className="footer__contacts">
+            <h4>Contact</h4>
+            {CONTACT_PHONES.map((phone) => (
+              <a key={phone.tel} href={`tel:${phone.tel}`} className="footer__phone">
+                {phone.display}
+              </a>
+            ))}
+          </div>
         </div>
         {footerLinks.map((col) => (
           <div key={col.title}>
