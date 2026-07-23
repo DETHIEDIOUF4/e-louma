@@ -136,22 +136,32 @@ export default function Catalog() {
             ) : (
               <>
                 <div className="products__grid">
-                  {displayed.map((p) => (
+                  {displayed.map((p) => {
+                    const isSold = p.status === 'vendu';
+                    return (
                     <article
                       key={p.id}
-                      className={`product-card${p.status === 'vendu' ? ' product-card--sold' : ''}`}
+                      className={`product-card${isSold ? ' product-card--sold' : ''}`}
                     >
                       <div className="product-card__badge">{p.badge}</div>
+                      {isSold && (
+                        <span className="product-card__sold-label">Vendu</span>
+                      )}
                       <div className="product-card__img-wrap">
                         <ProductImage src={p.image} alt={p.name} variant="card" />
                       </div>
                       <div className="product-card__body">
                         <h3>{p.name}</h3>
                         <p className="product-card__price">{p.price}</p>
-                        <span className="product-card__tag">{p.tag}</span>
+                        <span
+                          className={`product-card__tag${isSold ? ' product-card__tag--sold' : ''}`}
+                        >
+                          {p.tag}
+                        </span>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {hasMore && (
